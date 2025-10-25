@@ -61,6 +61,9 @@ e.preventDefault();
           <span className={styles.lowerLink}>Play</span>
           <span className={styles.lowerLink}>Offers</span>
           <span className={styles.lowerLink}>Gift Cards</span>
+           <span className={styles.lowerLink}>Play</span>
+          <span className={styles.lowerLink}>Offers</span>
+          <span className={styles.lowerLink}>Gift Cards</span>
         </div>
       </div>
     </>
