@@ -1,0 +1,895 @@
+/* Container with consistent gray theme and modern styling */
+.container {
+  text-align: center;
+  padding: 24px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 50%, #0f172a 100%);
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+  pointer-events: none;
+}
+
+.container h1 {
+  color: #f9fafb;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.seatInfo {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.seatInfo p {
+  color: #f9fafb;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive seat layout with consistent gray theme */
+.seatLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  margin: 24px auto;
+  max-width: 1200px;
+  background: rgba(249, 250, 251, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.seatLayout p {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 24px 0;
+  background: linear-gradient(45deg, #6b7280, #4b5563);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Responsive row layout with consistent spacing */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  margin-bottom: 12px;
+}
+
+.rowLabel {
+  font-weight: bold;
+  font-size: 1rem;
+  width: 28px;
+  text-align: center;
+  color: #4b5563;
+  background: linear-gradient(45deg, #6b7280, #4b5563);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+}
+
+.seatBlock {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.aisle {
+  width: 24px;
+  height: 40px;
+  background: linear-gradient(90deg, transparent, #d1d5db, transparent);
+  margin: 0 12px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+/* Responsive seat styling with consistent gray theme */
+.seat {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #f9fafb, #f3f4f6);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+  color: #374151;
+}
+
+.seat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.seat:hover {
+  background: linear-gradient(145deg, #f3f4f6, #e5e7eb);
+  border-color: #6b7280;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.seat:hover::before {
+  left: 100%;
+}
+
+.selected {
+  background: linear-gradient(145deg, #6b7280, #4b5563);
+  color: white;
+  border-color: #374151;
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(107, 114, 128, 0.4);
+}
+
+.selected:hover {
+  background: linear-gradient(145deg, #4b5563, #374151);
+  transform: scale(1.15);
+}
+
+/* Screen styling - fully visible with proper rotation */
+.screen {
+  width: 100%;
+  max-width: 800px;
+  height: 120px;
+  margin: 24px auto;
+  border-radius: 12px;
+  transform: rotate(180deg);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+  object-fit: cover;
+  filter: brightness(0.9) contrast(1.1);
+  border: 2px solid #d1d5db;
+  display: block;
+}
+
+/* Modern confirm button with consistent gray theme */
+.confirm {
+  margin-top: 32px;
+  padding: 16px 48px;
+  border: none;
+  background: linear-gradient(45deg, #6b7280, #4b5563);
+  color: white;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 16px rgba(107, 114, 128, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.confirm::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.confirm:hover {
+  background: linear-gradient(45deg, #4b5563, #374151);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(107, 114, 128, 0.4);
+}
+
+.confirm:hover::before {
+  left: 100%;
+}
+
+.confirm:active {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(107, 114, 128, 0.3);
+}
+
+/* Mobile responsiveness with consistent spacing */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  
+  .container h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .seatLayout {
+    padding: 20px;
+    margin: 20px auto;
+    gap: 12px;
+  }
+  
+  .row {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  
+  .rowLabel {
+    font-size: 0.9rem;
+    width: 24px;
+  }
+  
+  .seatBlock {
+    gap: 6px;
+  }
+  
+  .aisle {
+    width: 18px;
+    margin: 0 8px;
+  }
+  
+  .seat {
+    width: 32px;
+    height: 32px;
+    font-size: 0.7rem;
+  }
+  
+  .screen {
+    height: 80px;
+    margin: 20px auto;
+    max-width: 100%;
+  }
+  
+  .confirm {
+    padding: 14px 36px;
+    font-size: 1rem;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .container h1 {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .seatLayout {
+    padding: 16px;
+    margin: 16px auto;
+    gap: 10px;
+  }
+  
+  .row {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  
+  .rowLabel {
+    font-size: 0.8rem;
+    width: 20px;
+  }
+  
+  .seatBlock {
+    gap: 4px;
+  }
+  
+  .aisle {
+    width: 16px;
+    margin: 0 6px;
+  }
+  
+  .seat {
+    width: 28px;
+    height: 28px;
+    font-size: 0.6rem;
+  }
+  
+  .screen {
+    height: 70px;
+    margin: 16px auto;
+    max-width: 100%;
+  }
+  
+  .confirm {
+    padding: 12px 32px;
+    font-size: 0.9rem;
+    margin-top: 20px;
+  }
+}
+
+/* Tablet responsiveness with consistent spacing */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .seatLayout {
+    max-width: 900px;
+    padding: 28px;
+  }
+  
+  .seat {
+    width: 38px;
+    height: 38px;
+    font-size: 0.8rem;
+  }
+  
+  .aisle {
+    width: 28px;
+    margin: 0 10px;
+  }
+  
+  .screen {
+    height: 100px;
+    max-width: 700px;
+  }
+}
+
+/* Large desktop responsiveness with consistent spacing */
+@media (min-width: 1200px) {
+  .seatLayout {
+    max-width: 1400px;
+    padding: 32px;
+  }
+  
+  .seat {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+  
+  .aisle {
+    width: 32px;
+    margin: 0 14px;
+  }
+  
+  .screen {
+    height: 120px;
+    max-width: 800px;
+  }
+}
+
+/* Ultra-wide screens with consistent spacing */
+@media (min-width: 1600px) {
+  .seatLayout {
+    max-width: 1600px;
+    padding: 36px;
+  }
+  
+  .seat {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+  
+  .aisle {
+    width: 36px;
+    margin: 0 16px;
+  }
+  
+  .screen {
+    height: 140px;
+    max-width: 900px;
+  }
+}
+
+/* Seat Selection Form Styles */
+.seatFormContainer {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.seatForm {
+  background: rgba(249, 250, 251, 0.95);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+.iconContainer {
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.vehicleIcon {
+  font-size: 4rem;
+  animation: bounce 2s infinite;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.seatNumber {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  background: linear-gradient(45deg, #6b7280, #4b5563);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.inputContainer {
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.seatInput {
+  width: 120px;
+  padding: 12px 16px;
+  border: 2px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  background: #f9fafb;
+  color: #374151;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.seatInput:focus {
+  outline: none;
+  border-color: #6b7280;
+  box-shadow: 0 4px 8px rgba(107, 114, 128, 0.2);
+  transform: scale(1.05);
+}
+
+.proceedButton {
+  width: 100%;
+  padding: 16px 32px;
+  border: none;
+  background: linear-gradient(45deg, #6b7280, #4b5563);
+  color: white;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 16px rgba(107, 114, 128, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.proceedButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.proceedButton:hover {
+  background: linear-gradient(45deg, #4b5563, #374151);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(107, 114, 128, 0.4);
+}
+
+.proceedButton:hover::before {
+  left: 100%;
+}
+
+.proceedButton:active {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(107, 114, 128, 0.3);
+}
+
+/* Animation for vehicle icons */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Responsive form styles */
+@media (max-width: 768px) {
+  .seatFormContainer {
+    max-width: 400px;
+    padding: 0 16px;
+  }
+  
+  .seatForm {
+    padding: 32px 24px;
+  }
+  
+  .vehicleIcon {
+    font-size: 3.5rem;
+  }
+  
+  .seatNumber {
+    font-size: 1.3rem;
+  }
+  
+  .seatInput {
+    width: 100px;
+    padding: 10px 14px;
+    font-size: 1.1rem;
+  }
+  
+  .proceedButton {
+    padding: 14px 28px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .seatFormContainer {
+    max-width: 350px;
+    padding: 0 12px;
+  }
+  
+  .seatForm {
+    padding: 28px 20px;
+  }
+  
+  .vehicleIcon {
+    font-size: 3rem;
+  }
+  
+  .seatNumber {
+    font-size: 1.2rem;
+  }
+  
+  .seatInput {
+    width: 90px;
+    padding: 8px 12px;
+    font-size: 1rem;
+  }
+  
+  .proceedButton {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+  }
+  
+  .iconContainer {
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+  
+  .inputContainer {
+    margin-bottom: 24px;
+    gap: 8px;
+  }
+}
+
+/* Tablet responsiveness for form */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .seatFormContainer {
+    max-width: 450px;
+  }
+  
+  .seatForm {
+    padding: 36px;
+  }
+  
+  .vehicleIcon {
+    font-size: 4.5rem;
+  }
+  
+  .seatNumber {
+    font-size: 1.6rem;
+  }
+}
+
+/* Large desktop responsiveness for form */
+@media (min-width: 1200px) {
+  .seatFormContainer {
+    max-width: 550px;
+  }
+  
+  .seatForm {
+    padding: 48px;
+  }
+  
+  .vehicleIcon {
+    font-size: 5rem;
+  }
+  
+  .seatNumber {
+    font-size: 1.8rem;
+  }
+  
+  .seatInput {
+    width: 140px;
+    padding: 14px 18px;
+    font-size: 1.3rem;
+  }
+  
+  .proceedButton {
+    padding: 18px 36px;
+    font-size: 1.2rem;
+  }
+}
+
+/* Overlay and Modal Styles */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.seatSelectionModal {
+  background: rgba(249, 250, 251, 0.95);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  z-index: 1001;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.title {
+  color: #374151;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.iconSection {
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.vehicleIcon {
+  font-size: 5rem;
+  animation: bounce 0.3s ease-out;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+}
+
+.seatNumber {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #374151;
+  background: linear-gradient(45deg, #6b7280, #4b5563);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.buttonGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+.seatButton {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #d1d5db;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f9fafb, #f3f4f6);
+  color: #374151;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.seatButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.seatButton:hover {
+  background: linear-gradient(145deg, #f3f4f6, #e5e7eb);
+  border-color: #6b7280;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.seatButton:hover::before {
+  left: 100%;
+}
+
+.seatButton.selected {
+  background: linear-gradient(145deg, #6b7280, #4b5563);
+  color: white;
+  border-color: #374151;
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(107, 114, 128, 0.4);
+}
+
+.seatButton.selected:hover {
+  background: linear-gradient(145deg, #4b5563, #374151);
+  transform: scale(1.15);
+}
+
+/* Responsive overlay styles */
+@media (max-width: 768px) {
+  .seatSelectionModal {
+    padding: 32px 24px;
+    max-width: 400px;
+  }
+  
+  .title {
+    font-size: 1.8rem;
+    margin-bottom: 28px;
+  }
+  
+  .iconSection {
+    margin-bottom: 32px;
+    gap: 16px;
+  }
+  
+  .vehicleIcon {
+    font-size: 4rem;
+  }
+  
+  .seatNumber {
+    font-size: 1.5rem;
+  }
+  
+  .buttonGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+    padding: 0 10px;
+  }
+  
+  .seatButton {
+    width: 50px;
+    height: 50px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .seatSelectionModal {
+    padding: 28px 20px;
+    max-width: 350px;
+  }
+  
+  .title {
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+  }
+  
+  .iconSection {
+    margin-bottom: 28px;
+    gap: 12px;
+  }
+  
+  .vehicleIcon {
+    font-size: 3.5rem;
+  }
+  
+  .seatNumber {
+    font-size: 1.3rem;
+  }
+  
+  .buttonGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 0 5px;
+  }
+  
+  .seatButton {
+    width: 45px;
+    height: 45px;
+    font-size: 1rem;
+  }
+}

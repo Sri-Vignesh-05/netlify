@@ -1,0 +1,21 @@
+.container { padding: 20px; }
+.input { display: block; margin: 8px 0; padding: 8px; }
+.button { margin-top: 12px; padding: 8px 12px; }.container { 
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+        margin: auto;
+}
+.input {
+     padding: 6px;
+     border-radius: 4px;
+      border: 1px solid #ccc; 
+    }
+.button {
+     background-color: #4caf50; 
+     color: white; 
+     padding: 6px 12px; 
+     border-radius: 4px;
+     }

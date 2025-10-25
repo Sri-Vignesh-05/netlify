@@ -1,0 +1,163 @@
+.theatre {
+  background-color: #fff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  max-width: 97%;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid darkgrey;
+  margin:0 30px;
+}
+.heading{
+  margin-left: 30px;
+}
+.badge{
+  border: 1px solid gray;
+  border-radius: 20px;
+  padding: 5px;
+  color: gray;
+  margin-left: 30px;
+}
+.theatreRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap; 
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 35%; 
+}
+
+.logo {
+  width: 35px;
+  height: 35px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.leftSection h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgb(70, 70, 70);
+  margin: 0;
+}
+
+.location {
+  color: gray;
+  font-size: 14px;
+  margin: 0;
+}
+
+.likeBtn {
+  border: none;
+  background: none;
+  font-size: 22px;
+  color: gray;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.3s ease;
+  width: 10%; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.likeBtn:hover {
+  transform: scale(1.1);
+  color: red;
+}
+
+.rightSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 55%; 
+}
+
+.times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.timeBox {
+  border: 1px solid rgb(4, 179, 4);
+  border-left: 5px solid rgb(4, 179, 4);
+  padding: 8px 20px;
+}
+
+.timeBox:hover {
+  transform: scale(1.01);
+}
+
+.timeLink {
+  text-decoration: none;
+  color: grey;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.cancel {
+  color: gray;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+@media (max-width: 992px) {
+
+  .theatreRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .leftSection,
+  .likeBtn,
+  .rightSection {
+    width: 100%; 
+  }
+
+  .leftSection {
+    margin-bottom: 8px;
+  }
+
+  .likeBtn {
+    justify-content: flex-start;
+    margin: 5px 0;
+  }
+
+  .times {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 576px) {
+  .theatre {
+    padding: 15px;
+    margin: 0px;
+  }
+  .heading {
+    margin-left: 0px;
+  }
+  .badge {
+    margin-left: 0px;
+  }
+
+  .leftSection h3 {
+    font-size: 16px;
+  }
+
+  .location {
+    font-size: 13px;
+  }
+
+  .timeBox {
+    padding: 6px 12px;
+  }
+
+  .timeLink {
+    font-size: 12px;
+  }
+}

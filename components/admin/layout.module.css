@@ -1,0 +1,59 @@
+/* Container */
+.container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  position: relative;
+}
+
+/* Main content area */
+.main {
+  flex: 1;
+  padding: 24px;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+  overflow-x: auto;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 1024px) {
+  .main {
+    margin-left: 200px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  
+  .main {
+    margin-left: 0;
+    padding: 16px;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 12px;
+  }
+}
+
+/* Large desktop */
+@media (min-width: 1200px) {
+  .main {
+    padding: 32px;
+  }
+}
+
+/* Ultra-wide screens */
+@media (min-width: 1600px) {
+  .main {
+    padding: 40px;
+  }
+}
